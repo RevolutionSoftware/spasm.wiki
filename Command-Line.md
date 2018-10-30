@@ -38,7 +38,7 @@ This switch indicates that no output file should be generated. Internally SPASM 
 * `-C`
 This switch puts SPASM in code counter mode. SPASM keeps track of the minimum and maximum amount of time and size of  each instruction costs and adds them as a running total. The times and size will be outputted to the commandline. Typically this is only useful for small routines, and works well with -V.
 
-`* `-S
+* `-S`
 This switch puts SPASM in stats mode. SPASM will keep track of different statistics. The statistics will be outputted to the command line. 
 
 * `-I dir`
