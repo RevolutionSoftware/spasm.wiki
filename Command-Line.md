@@ -26,32 +26,32 @@ Links for the TI-83. Output is a program.
 ### Switches
 _All switches are optional._
 
-* -T
+* `-T`
 This is used to specify that SPASM should output a listing file. Listing files map lines of the source code you've inputted, to binary that SPASM has assembled them to. This is useful to look at how SPASM interpreted lines of assembly, and ensure the outputted code is how you intended. The list file will be named after your input file, with the extension changed to .lst
 
-* -L
+* `-L`
 This is used to specify that SPASM should output a label file. Label files are just a listing of what label mapped to what address, one label per line. The label file will be named after your input file, with the extension changed to .lab. You may load these label files into Wabbitemu and use them in the debugger.
 
-* -O
+* `-O`
 This switch indicates that no output file should be generated. Internally SPASM does this by not running pass two, which means label references are not resolved. This means that if there are no errors, then your code is syntactically correct, but may contain forward references or missing labels. This is often used in conjunction with -C and -V.
 
-* -C
+* `-C`
 This switch puts SPASM in code counter mode. SPASM keeps track of the minimum and maximum amount of time and size of  each instruction costs and adds them as a running total. The times and size will be outputted to the commandline. Typically this is only useful for small routines, and works well with -V.
 
-* -S
+`* `-S
 This switch puts SPASM in stats mode. SPASM will keep track of different statistics. The statistics will be outputted to the command line. 
 
-* -I dir
+* `-I dir`
 This indicates that you want to include a directory to help resolved external files. You can have multiple include directories using multiple -Is or by separating directories with a semi colon. Directories with spaces must be either be escaped, or uses quotes.
 
-* -A
+* `-A`
 This switch indicates SPASM should treat labels as case sensitive. By default SPASM is case insensitive.
 
-* -D
+* `-D`
 This is used to include command line defines, same as the #define preprocessor. -D can either be a name or a name and a value.
 
-* -N
+* `-N`
 Stops spasm from outputting any colors to the command line.
 
-* -V 
+* `-V`
 This switch is used avoid using an input file and whatever input you have will be specified on the command line. This is useful if you want to do quick syntax checks, or wish to automate SPASM via an external program but don't want to write a file to disk. -V assumes that whatever comes after it is input, so it should always be the very last switch.
