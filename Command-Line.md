@@ -2,21 +2,55 @@
 `spasm [-T] [-L] [-O] [-C] [-S] [-I dir] [-A] [-D] [-N] [-V] InputFile [OutputFile]`
 
 ### Arguments
-Each argument sent into Wabbitemu is treated as a file name. You can supply the names of as many files you want to load. Refer below to the -A and -R switch as to how to load the to RAM or Archive. By default when loading files into Wabbitemu it first checks to see if there is an already running process. If there is, Wabbitemu will simply send the files to the already running process and terminate the current running Wabbitemu. This behavior can be overriden by the -N switch.
+SPASM has a large number of switches to determine how to assemble your file. With one exception (`-V)` the switches can come in any order, and can be before or after the input and output file. The input file is the file you wish to assemble. The output file is the file you want to put your assembled code in. If it is omitted SPASM will assemble the file and place the output in a file with the same name and the extension `.bin`.
+
+## Extensions
+The extension on your output file determines the linking done by SPASM. An unknown or .bin extension indicates no linking is to be done and straight binary is outputted. Possible extensions are:
+**.8xp**
+Links for the TI-83 Plus (SE) and TI-84 Plus (SE). Output is a program.
+**.8xk**
+Links for the TI-83 Plus (SE) and TI-84 Plus (SE). Output is a signed application in intel hex format.
+**.rom**
+Outputs a binary file but pads to 512KB so it can be loaded as an 83 Plus ROM file.
+**.hex**
+Outputs an intel hex file.
+**.86p or .86s**
+Links for the TI 86. Output is a program or a string.
+**.85p or .85s**
+Links for the TI-85. Output is a program or a string.
+**.82p**
+Links for the TI-82. Output is a program.
+**.83p**
+Links for the TI-83. Output is a program.
 
 ### Switches
-* -A|R
-These switches are used to send files to RAM or Archive. Once -A or -R is used every file afterwards is sent to to Archive (for -A) or RAM (-R). They may be used within the same command if you wish to send files to RAM and Archive. Ex:
-`wabbitemu -A test.8xp temp.8xp -R Zelda.8xk ball.8xp`
-This would send test.8xp temp.8xp and Zelda.8xk to Archive. ball.8xp would be sent to RAM.
+All switches are optional
+* -T 
+This is used to specify that SPASM should output a listing file. Listing files map lines of the source code you've inputted, to binary that SPASM has assembled them to. This is useful to look at how SPASM interpreted lines of assembly, and ensure the outputted code is how you intended. The list file will be named after your input file, with the extension changed to .lst
 
-* -F
-This switch specifies that the process should attempt to steal focus from whatever is currently running.
+* -L 
+This is used to specify that SPASM should output a label file. Label files are just a listing of what label mapped to what address, one label per line. The label file will be named after your input file, with the extension changed to .lab. You may load these label files into Wabbitemu and use them in the debugger.
 
-* -N
-This option indicates that the Wabbitemu being created should spawn a new process regardless of whether the user settings attempt to load to an already running version. This overrides the behavior described in the arguments section. This is useful to avoid losing control of a process if you are creating it programatically. **If you are using this switch it must be the first argument wabbitemu processes.** Ex:
-`wabbitemu -N [rest of your args]`
+* -O
+This switch indicates that no output file should be generated. Internally SPASM does this by not running pass two, which means label references are not resolved. This means that if there are no errors, then your code is syntactically correct, but may contain forward references or missing labels. This is often used in conjunction with -C and -V.
+
+* -C
+This switch puts SPASM in code counter mode. SPASM keeps track of the minimum and maximum amount of time and size of  each instruction costs and adds them as a running total. The times and size will be outputted to the commandline. Typically this is only useful for small routines, and works well with -V.
 
 * -S
-**Warning:** Don't mess with this switch unless you know what you are doing. You probably don't care anyway.
-This option specifies to Wabbitemu that you want to run in silent mode. Silent mode simply means no GUI which can be very useful if you want to remote control wabbit via some other program. Often times while using the [Wabbitemu COM interface](Wabbitemu-COM-interface) you will use this to keep the user from seeing the original Wabbitemu process. Because there is no running window, you will need to close this process either programatically or through Task Manager. Also keep in mind that this runs exactly like a normal Wabbitemu process, meaning that if you attempt to load files without the -N switch they will be redirected to this one.
+This switch puts SPASM in stats mode. SPASM will keep track of different statistics. The statistics will be outputted to the command line. 
+
+* -I dir 
+This indicates that you want to include a directory to help resolved external files. You can have multiple include directories using multiple -Is or by separating directories with a semi colon. Directories with spaces must be either be escaped, or uses quotes.
+
+* -A
+This switch indicates SPASM should treat labels as case sensitive. By default SPASM is case insensitive.
+
+* -D
+This is used to include command line defines, same as the [#define](#define) preprocessor. -D can either be a name or a name and a value. 
+
+* -N
+Stops spasm from outputting any colors to the command line.
+
+* -V 
+This switch is used avoid using an input file and whatever input you have will be specified on the command line. This is useful if you want to do quick syntax checks, or wish to automate SPASM via an external program but don't want to write a file to disk. -V assumes that whatever comes after it is input, so it should always be the very last switch.
