@@ -1,5 +1,6 @@
 SPASM is a z80 assembler with extra features to support development for TI calculators. SPASM was written not to add another generic tool to the oversaturated assembler "marketplace," but to actually do something different. I needed a fast assembler. TASM wasn't cutting it. When you're impatient, you debug often, or are writing too much code for other assemblers to handle, this assembler is your new best friend.
 
+***
 ### Labels
 Labels in SPASM are much like TASM 3.2. The preferred style of label is the colon terminated, like this:
 
@@ -58,6 +59,7 @@ Example of order of operations:
  ld hl,10+(25*256)	;h = 25, l = 10
 ```
 
+***
 ### Macros
 
 SPASM macros were built to be fast, more than anything else. I generally preserve the functionality of other assemblers while keeping it simple. There are three types of macros, invoked by the preprocess keyword #define or in the case of argumented macros #macro. Refer to the #macro documentation for more info.
@@ -109,3 +111,14 @@ The most complex of the macros, argumented replacement macros allows certain val
  .db llo( my_modulo(10,3))
  .db my_modulo(10,3)
 ```
+
+***
+### Macro Hacks
+
+If a macro is parsed within an emit string (.db, .dw, .echo), the string contents of the macro are treated like a text replacement when they contain multiple comma-separated values 
+
+```
+    #define test 10, 20
+    .db test
+```
+
